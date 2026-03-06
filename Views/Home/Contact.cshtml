@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewData["Title"] = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model List<StudentViewModel>
+<h1>Contact</h1>
+@* <p>@TempData["Prop"]</p>
+<p>İletişim Adresi:@ViewData["Contact"]</p>
+<p>İletişim Numarası:@ViewData["Phone"]</p> *@
+<div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            Öğrenci Listesi
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Ad</th>
+                            <th>Soyad</th>
+                            <th>Numara</th>
+                            <th>Cinsiyet</th>
+                            <th>Yaş</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            foreach (var student in Model)
+                            {
+                                <tr>
+                                    <td>@student.Id</td>
+                                    <td>@student.Name</td>
+                                    <td>@student.Surname</td>
+                                    <td>@student.Number</td>
+                                    <td>@student.Gender</td>
+                                    <td>@student.Active</td>
+                                    <td>
+                                        @{
+                                            if (student.Active == true)
+                                            {
+                                                <span class="badge bg-success">Aktif</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Pasif</span>
+                                            }
+                                }
+                                </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary">Düzenle</button>
+                                <button class="btn btn-sm btn-danger">Sil</button>
+                            </td>
+                        </tr>
+                        }
+                        }
+                        <tr>
+                        <tr>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        
+
+    </div>
